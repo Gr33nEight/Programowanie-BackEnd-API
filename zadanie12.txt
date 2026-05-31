@@ -1,0 +1,162 @@
+a) Czym jest uwierzytelnianie i autoryzacja? Czy istnieje wyraz autentykacja w języku polskim?
+
+Uwierzytelnianie (authentication) to proces potwierdzania tożsamości użytkownika, np. za pomocą loginu i hasła. Autoryzacja (authorization) polega na sprawdzeniu, do jakich zasobów i operacji uwierzytelniony użytkownik ma dostęp. Wyraz „autentykacja” występuje w użyciu technicznym, jednak zgodnie z zaleceniami językowymi poprawnym polskim odpowiednikiem jest „uwierzytelnianie”.
+
+b) Czym jest RFC, czego dotyczy i kto odpowiada za publikację tych materiałów?
+
+RFC (Request for Comments) to dokument opisujący standardy, protokoły i dobre praktyki związane z Internetem oraz sieciami komputerowymi. Publikacją i utrzymaniem RFC zajmuje się organizacja IETF (Internet Engineering Task Force).
+
+c) Co zostało opisane w RFC 7519, RFC 7515, RFC 7516 i RFC 7518?
+
+- RFC 7519 opisuje JSON Web Token (JWT).
+- RFC 7515 opisuje JSON Web Signature (JWS).
+- RFC 7516 opisuje JSON Web Encryption (JWE).
+- RFC 7518 opisuje JSON Web Algorithms (JWA), czyli algorytmy używane przez JWT, JWS i JWE.
+
+d) Czym jest JWT, JWS, JWE, JWA i jaką rolę pełnią?
+
+JWT to standard przekazywania informacji w postaci tokenów JSON. JWS odpowiada za podpisywanie danych, JWE za ich szyfrowanie, a JWA definiuje algorytmy kryptograficzne wykorzystywane przez JWS i JWE.
+
+e) Jak zbudowane są tokeny JWT?
+
+Token JWT składa się z trzech części oddzielonych kropkami:
+- Header – zawiera typ tokenu i użyty algorytm.
+- Payload – zawiera dane (claims).
+- Signature – podpis kryptograficzny służący do weryfikacji integralności tokenu.
+
+f) Czym różni się kodowanie, szyfrowanie i hashowanie? Dlaczego hasła muszą być zahashowane?
+
+Kodowanie służy do reprezentacji danych w innym formacie i jest odwracalne bez użycia klucza. Szyfrowanie chroni dane przed nieuprawnionym dostępem i wymaga klucza do odszyfrowania. Hashowanie przekształca dane do postaci skrótu i jest procesem jednokierunkowym. Hasła powinny być przechowywane w postaci hashy, ponieważ nawet po wycieku bazy danych nie można łatwo odzyskać ich oryginalnej treści.
+
+g) Czym się różni środowisko deweloperskie od staging (pre-production) i produkcyjnego?
+
+Środowisko deweloperskie (dev) służy do tworzenia i testowania aplikacji przez programistów. Środowisko staging jest możliwie najbardziej zbliżone do produkcyjnego i służy do testów przed wdrożeniem. Środowisko produkcyjne (prod) jest używane przez końcowych użytkowników i powinno być maksymalnie stabilne oraz bezpieczne.
+
+h) Jak zakodowany jest token JWT?
+
+JWT jest kodowany przy użyciu Base64URL, czyli odmiany kodowania Base64 bez znaków problematycznych dla adresów URL.
+
+i) Czym jest web scraping?
+
+Web scraping to automatyczne pobieranie i przetwarzanie danych ze stron internetowych przy użyciu specjalnych programów lub skryptów.
+
+j) Co to jest CORS? Czym jest origin?
+
+CORS (Cross-Origin Resource Sharing) to mechanizm kontrolujący, które domeny mogą wykonywać żądania do API. Origin to kombinacja protokołu, hosta i portu, np. https://example.com:443.
+
+k) Czym jest entropia klucza kryptograficznego?
+
+Entropia określa poziom losowości i nieprzewidywalności klucza kryptograficznego. Im większa entropia, tym trudniej odgadnąć lub złamać klucz metodą brute force.
+
+l) Czy użycie ES512 jest sensowne w kontekście mikrousług? Dlaczego nie HS512?
+
+Tak. ES512 wykorzystuje kryptografię asymetryczną, dzięki czemu usługi mogą weryfikować tokeny przy użyciu klucza publicznego bez dostępu do klucza prywatnego. HS512 wykorzystuje wspólny klucz symetryczny, który musiałby być udostępniony wszystkim usługom, co zwiększa ryzyko bezpieczeństwa.
+
+Klucz symetryczny wykorzystuje ten sam sekret do podpisywania i weryfikacji. Klucz asymetryczny wykorzystuje parę kluczy: prywatny i publiczny.
+
+m) Czym różni się Access Token od Refresh Tokenu?
+
+Access Token służy do autoryzacji żądań do API i zwykle ma krótki czas życia. Refresh Token ma dłuższy czas życia i służy do uzyskania nowego Access Tokenu bez ponownego logowania użytkownika.
+
+n) Czym są claims tokenu JWT? Czy uprawnienia użytkownika muszą być umieszczone w payloadzie?
+
+Claims to informacje przechowywane w części payload tokenu JWT, np. identyfikator użytkownika, czas wygaśnięcia czy role. Uprawnienia nie muszą być przechowywane w tokenie JWT. Mogą być pobierane również z bazy danych lub innego systemu autoryzacji.
+
+o) Dlaczego klucz prywatny nigdy nie powinien opuszczać serwera?
+
+Klucz prywatny służy do podpisywania tokenów. Jego ujawnienie umożliwiłoby atakującemu tworzenie prawidłowo podpisanych tokenów i podszywanie się pod dowolnych użytkowników.
+
+p) Jakie ryzyko niesie ze sobą:
+
+- Algorytm JWT ustawiony na None:
+  umożliwia tworzenie tokenów bez podpisu, co pozwala na ich fałszowanie.
+
+- HS256 z kluczem o słabej entropii:
+  zwiększa ryzyko odgadnięcia klucza metodą brute force.
+
+- Brak uwierzytelniania i autoryzacji:
+  pozwala nieuprawnionym użytkownikom na dostęp do zasobów.
+
+- Przechowywanie plików .pem w repozytorium:
+  może doprowadzić do wycieku kluczy kryptograficznych i przejęcia systemu.
+
+- Używanie tych samych kluczy w dev, staging i production:
+  wyciek klucza z jednego środowiska kompromituje pozostałe środowiska.
+
+- Brak rotacji kluczy i unieważniania tokenów:
+  utrudnia reagowanie na incydenty bezpieczeństwa i wydłuża skutki wycieku.
+
+- Przechowywanie Access Tokenów i Refresh Tokenów w bazie:
+  po wycieku bazy atakujący może przejąć aktywne sesje użytkowników.
+
+- Zbyt długi czas ważności tokenów:
+  zwiększa skutki przejęcia tokenu przez atakującego.
+
+- Brak HTTPS:
+  umożliwia przechwycenie danych przesyłanych przez sieć.
+
+- Podatność XSS:
+  może prowadzić do kradzieży tokenów i danych użytkownika.
+
+- Logowanie tokenów w logach:
+  może ujawnić dane uwierzytelniające osobom nieuprawnionym.
+
+- Przechowywanie JWT w localStorage:
+  token może zostać odczytany przez złośliwy kod JavaScript.
+
+- Brak rate limitingu:
+  zwiększa ryzyko ataków brute force, DoS i DDoS.
+
+- Brak ochrony przed web scrapingiem:
+  umożliwia masowe pobieranie danych przez boty.
+
+- SQL/NoSQL Injection:
+  może prowadzić do odczytu, modyfikacji lub usunięcia danych.
+
+- Brak walidacji danych wejściowych:
+  zwiększa ryzyko błędów aplikacji i ataków.
+
+- DEBUG=True na produkcji:
+  może ujawniać szczegóły konfiguracji i kodu aplikacji.
+
+- CORS ustawiony na *:
+  pozwala każdej domenie wykonywać żądania do API.
+
+- Brak ochrony CSRF przy użyciu cookies:
+  umożliwia wykonywanie nieautoryzowanych działań w imieniu użytkownika.
+
+- Brak ochrony przed SSRF:
+  może pozwolić na wykonywanie żądań do wewnętrznych usług.
+
+- Brak ochrony przed RCE:
+  może umożliwić wykonanie dowolnego kodu na serwerze.
+
+- Brak limitów uploadu:
+  może prowadzić do wyczerpania zasobów serwera.
+
+- Brak hashowania haseł:
+  ujawnia hasła użytkowników po wycieku bazy danych.
+
+- Brak logowania zdarzeń:
+  utrudnia wykrywanie i analizowanie incydentów bezpieczeństwa.
+
+- Brak użycia czasu UTC:
+  utrudnia analizę logów i zdarzeń w różnych strefach czasowych.
+
+- Brak domyślnie restrykcyjnych uprawnień:
+  może nieświadomie udostępnić zasoby publicznie.
+
+- Brak limitów paginacji:
+  umożliwia przeciążanie aplikacji bardzo dużymi zapytaniami.
+
+- Brak izolacji kontenerów:
+  zwiększa skutki przejęcia pojedynczej usługi.
+  
+r) Czym jest plik cookie i do czego służy?
+
+Cookie (ciasteczko) to niewielki fragment danych przechowywany przez przeglądarkę użytkownika. Służy do przechowywania informacji związanych z sesją, preferencjami użytkownika lub uwierzytelnianiem.
+
+s) Czym jest OWASP, OWASP Top 10 i OWASP API Security Project?
+
+OWASP (Open Worldwide Application Security Project) to organizacja zajmująca się poprawą bezpieczeństwa aplikacji. OWASP Top 10 to lista najważniejszych zagrożeń bezpieczeństwa aplikacji webowych. OWASP API Security Project to projekt skupiony na identyfikacji i opisywaniu najczęstszych zagrożeń dotyczących interfejsów API.
+  
